@@ -1,0 +1,26 @@
+{
+  "name": "pt-meal-planner",
+  "version": "4.0.0",
+  "description": "AI 음식 칼로리 스캔 & PT 식단 플래너 - 뱅크짐",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "fitness",
+    "meal-planner",
+    "nutrition",
+    "ai",
+    "calorie-tracker",
+    "gemini-vision"
+  ],
+  "author": "뱅크짐 (Bank Gym)",
+  "license": "MIT",
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0"
+  },
+  "devDependencies": {
+    "vercel": "^33.0.0"
+  }
+}

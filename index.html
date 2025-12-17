@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏋️ PT 식단 플래너 - AI 음식 스캔</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-blue-50 min-h-screen">
+    
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-center gap-3">
+                <i class="fas fa-dumbbell text-purple-600 text-3xl"></i>
+                <h1 class="text-3xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+                    PT 식단 플래너
+                </h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        
+        <!-- Hero Section -->
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+                📸 AI 음식 칼로리 스캔
+            </h2>
+            <p class="text-xl text-gray-600 mb-6">
+                사진 한 장으로 2초 만에 칼로리 분석!
+            </p>
+            <div class="flex justify-center gap-4">
+                <span class="px-4 py-2 bg-green-100 text-green-700 rounded-full font-semibold">
+                    ✅ Gemini AI
+                </span>
+                <span class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full font-semibold">
+                    ✅ 무료 사용
+                </span>
+                <span class="px-4 py-2 bg-purple-100 text-purple-700 rounded-full font-semibold">
+                    ✅ 정확도 90%
+                </span>
+            </div>
+        </div>
+
+        <!-- AI Food Scanner Card -->
+        <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+            
+            <!-- Image Upload Area -->
+            <div class="p-8">
+                <div id="upload-area" class="border-4 border-dashed border-gray-300 rounded-xl p-12 text-center hover:border-purple-500 transition cursor-pointer">
+                    <input type="file" id="food-image" accept="image/*" class="hidden">
+                    <label for="food-image" class="cursor-pointer">
+                        <i class="fas fa-camera text-6xl text-gray-400 mb-4"></i>
+                        <p class="text-xl font-semibold text-gray-700 mb-2">사진 업로드 또는 촬영</p>
+                        <p class="text-gray-500">클릭하여 음식 사진 선택</p>
+                    </label>
+                </div>
+
+                <!-- Preview -->
+                <div id="preview-container" class="mt-6 hidden">
+                    <img id="preview-image" class="w-full rounded-xl shadow-md" alt="음식 사진">
+                    <button onclick="analyzeFood()" class="w-full mt-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:shadow-lg transition">
+                        <i class="fas fa-brain mr-2"></i>
+                        AI로 칼로리 분석하기
+                    </button>
+                </div>
+
+                <!-- Loading -->
+                <div id="loading" class="mt-6 hidden text-center">
+                    <div class="animate-spin text-6xl text-purple-600 mb-4">
+                        <i class="fas fa-spinner"></i>
+                    </div>
+                    <p class="text-xl font-semibold text-gray-700">AI가 분석 중입니다...</p>
+                </div>
+
+                <!-- Result -->
+                <div id="result-container" class="mt-6 hidden">
+                    <div class="bg-gradient-to-r from-purple-100 to-blue-100 rounded-xl p-6">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4" id="food-name">닭가슴살 샐러드</h3>
+                        
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="bg-white rounded-lg p-4 text-center">
+                                <p class="text-gray-600 text-sm">칼로리</p>
+                                <p class="text-3xl font-bold text-purple-600" id="calories">327</p>
+                                <p class="text-gray-500 text-xs">kcal</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 text-center">
+                                <p class="text-gray-600 text-sm">건강 점수</p>
+                                <p class="text-3xl font-bold text-green-600" id="health-score">9</p>
+                                <p class="text-gray-500 text-xs">/ 10</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4 mb-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-gray-700 font-semibold">단백질</span>
+                                <span class="text-purple-600 font-bold" id="protein">45g</span>
+                            </div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-gray-700 font-semibold">탄수화물</span>
+                                <span class="text-blue-600 font-bold" id="carbs">25g</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700 font-semibold">지방</span>
+                                <span class="text-orange-600 font-bold" id="fat">8g</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                            <p class="text-sm text-gray-700 font-semibold mb-1">
+                                <i class="fas fa-user-tie text-yellow-600 mr-2"></i>트레이너 코멘트
+                            </p>
+                            <p class="text-sm text-gray-600" id="trainer-comment">
+                                훌륭한 선택입니다! 고단백 저지방 식단으로 근육 성장에 최적입니다.
+                            </p>
+                        </div>
+
+                        <button onclick="resetUI()" class="w-full mt-4 bg-gray-200 text-gray-700 py-3 rounded-xl font-semibold hover:bg-gray-300 transition">
+                            <i class="fas fa-redo mr-2"></i>
+                            다시 분석하기
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            <div class="bg-white rounded-xl p-6 text-center shadow-md">
+                <i class="fas fa-bolt text-4xl text-yellow-500 mb-3"></i>
+                <h3 class="font-bold text-gray-800 mb-2">초고속 분석</h3>
+                <p class="text-gray-600 text-sm">2-3초 내 결과 확인</p>
+            </div>
+            <div class="bg-white rounded-xl p-6 text-center shadow-md">
+                <i class="fas fa-brain text-4xl text-purple-500 mb-3"></i>
+                <h3 class="font-bold text-gray-800 mb-2">AI 정확도</h3>
+                <p class="text-gray-600 text-sm">Gemini Vision 90% 정확도</p>
+            </div>
+            <div class="bg-white rounded-xl p-6 text-center shadow-md">
+                <i class="fas fa-star text-4xl text-green-500 mb-3"></i>
+                <h3 class="font-bold text-gray-800 mb-2">전문가 피드백</h3>
+                <p class="text-gray-600 text-sm">트레이너 코멘트 자동 생성</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-12 text-center text-gray-600">
+            <p class="mb-2">
+                <i class="fas fa-dumbbell text-purple-600"></i>
+                <span class="font-bold text-gray-800 ml-2">뱅크짐 (BankGym)</span>
+            </p>
+            <p class="text-sm">AI 음식 칼로리 스캔 시스템 v4.0.0</p>
+        </div>
+
+    </main>
+
+    <script>
+        // 이미지 선택 시 미리보기
+        document.getElementById('food-image').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('preview-image').src = e.target.result;
+                    document.getElementById('upload-area').classList.add('hidden');
+                    document.getElementById('preview-container').classList.remove('hidden');
+                    document.getElementById('result-container').classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // AI 분석 함수
+        async function analyzeFood() {
+            const imageFile = document.getElementById('food-image').files[0];
+            if (!imageFile) {
+                alert('먼저 음식 사진을 선택해주세요!');
+                return;
+            }
+
+            // UI 변경
+            document.getElementById('preview-container').classList.add('hidden');
+            document.getElementById('loading').classList.remove('hidden');
+
+            try {
+                // 이미지를 Base64로 변환
+                const reader = new FileReader();
+                reader.onloadend = async function() {
+                    const base64Image = reader.result.split(',')[1];
+
+                    // API 호출
+                    const response = await fetch('/api/analyze-food', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            image: base64Image
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('API 요청 실패');
+                    }
+
+                    const data = await response.json();
+
+                    // 결과 표시
+                    displayResult(data);
+                };
+                reader.readAsDataURL(imageFile);
+
+            } catch (error) {
+                console.error('분석 오류:', error);
+                alert('AI 분석 중 오류가 발생했습니다. 다시 시도해주세요.');
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('preview-container').classList.remove('hidden');
+            }
+        }
+
+        // 결과 표시
+        function displayResult(data) {
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('result-container').classList.remove('hidden');
+
+            document.getElementById('food-name').textContent = data.food_name || '음식';
+            document.getElementById('calories').textContent = data.calories || '0';
+            document.getElementById('protein').textContent = data.protein + 'g' || '0g';
+            document.getElementById('carbs').textContent = data.carbs + 'g' || '0g';
+            document.getElementById('fat').textContent = data.fat + 'g' || '0g';
+            document.getElementById('health-score').textContent = data.health_score || '0';
+            document.getElementById('trainer-comment').textContent = data.trainer_comment || '분석 완료!';
+        }
+
+        // UI 초기화
+        function resetUI() {
+            document.getElementById('food-image').value = '';
+            document.getElementById('upload-area').classList.remove('hidden');
+            document.getElementById('preview-container').classList.add('hidden');
+            document.getElementById('result-container').classList.add('hidden');
+        }
+    </script>
+
+</body>
+</html>
